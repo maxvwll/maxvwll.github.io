@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>maxvwll · home</title>
+    <link rel="icon" href="assets/avatar.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="media.js"></script>
+    <script defer src="site.js"></script>
+    <script defer src="themes.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <img class="portrait" src="assets/avatar.jpg" width="110" height="110" alt="Max">
+        <nav>
+          <a href="#home" data-pt="início">home</a>
+          <a href="#links">links</a>
+          <a href="#wallpapers">wallpapers</a>
+          <a href="#clipes" data-pt="clipes engraçados">funny clips</a>
+          <a href="#changelog">changelog</a>
+        </nav>
+        <div class="music">
+          <h2 id="music-state"></h2>
+          <div class="record">
+            <img id="cover" alt="" hidden>
+            <span aria-hidden="true">♫</span></div>
+          <a id="song" href="https://www.last.fm/user/mxw6">Last.fm</a>
+          <small id="artist"></small>
+        </div>
+        <button id="settings" type="button" data-pt="⚙ configurações">⚙ settings</button>
+      </aside>
+      <main>
+        <div class="top">
+          <div class="langs" aria-label="English / Português">
+            <button lang="en" data-lang="en" aria-pressed="true">EN</button>
+            <button lang="pt-BR" data-lang="pt" aria-pressed="false">PT-BR</button></div>
+        </div>
+        <section id="home" class="entry">
+          <h1 data-pt="oi, eu sou o max.">hey, i’m max.</h1>
+          <p data-pt="Meu nome é Maxwell, mas pode chamar de Max mesmo, é mais fácil. Tenho 19 anos, sou de Pernambuco e curto jogar e programar umas coisas.">Full name’s Maxwell, but Max is easier. I’m 19, from Pernambuco, Brazil. I play games and code stuff.</p>
+          <p data-pt="Ainda tô aprendendo inglês, então se alguma frase por aqui ficou meio torta, já sabe kkk.">Still learning English, so if anything on here sounds a little off, that’s probably me lol.</p>
+          <p data-pt="Amo Elden Ring e a série Resident Evil inteira. Já Dark Souls 2 é o mais perto que a gente chegou do anticristo. Platinei o original e o Scholar of the First Sin, aliás. Sim, eu sou um idiota.">Love Elden Ring and the whole Resident Evil series. Dark Souls 2 is the closest thing we have to the Antichrist. Got every achievement in both the original and Scholar of the First Sin, btw. Yeah, I’m an idiot.</p>
+        </section>
+        <section id="links" hidden>
+          <h1 class="sr" data-pt="Links de Max">Max’s links</h1>
+          <!-- Perfis: edite o href e o texto de cada link. -->
+          <div class="groups">
+            <article>
+              <h3 data-pt="Código">Code</h3>
+              <ul>
+                <li>
+                  <a href="https://github.com/maxvwll">GitHub</a>
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3 data-pt="Jogos">Games</h3>
+              <ul>
+                <li>
+                  <a href="https://steamcommunity.com/id/mxw6/">Steam</a>
+                </li>
+                <li>
+                  <a href="https://www.roblox.com/pt/users/1797427903/profile">Roblox</a>
+                </li>
+                <li>
+                  <a href="https://yourgamerprofile.com/max">YourGamerProfile</a>
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3 data-pt="Música">Music</h3>
+              <ul>
+                <li>
+                  <a href="https://www.last.fm/user/mxw6">Last.fm</a>
+                </li>
+                <li>
+                  <a href="https://open.spotify.com/user/31e6nfl42zivtnjlk2jf7wxmhrku">Spotify</a>
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3 data-pt="Redes">Socials</h3>
+              <ul>
+                <li>
+                  <a href="https://www.instagram.com/maxvwll">Instagram</a>
+                </li>
+                <li>
+                  <a href="https://x.com/x_ooo0oo">Twitter / X</a>
+                </li>
+              </ul>
+            </article></div>
+          <p class="note" data-pt="Por aqui ficam meus links, o que anda tocando e os wallpapers que guardo pra trocar de vez em quando.">My links, whatever’s on repeat, and the wallpapers I keep coming back to.</p>
+        </section>
+        <section id="wallpapers" hidden>
+          <h2 class="page-title">Wallpapers</h2>
+          <div class="filters">
+            <button data-filter="all" data-pt="Todos" aria-pressed="true">All</button>
+            <button data-filter="desktop">Desktop</button>
+            <button data-filter="mobile" data-pt="Celular">Mobile</button></div>
+          <div id="gallery"></div>
+        </section>
+        <section id="clipes" hidden>
+          <h2 class="page-title" data-pt="Clipes">Clips</h2>
+          <div id="clips"></div>
+        </section>
+        <section id="changelog" class="entry" hidden>
+          <h2 class="page-title">changelog</h2>
+          <article>
+            <h3>v1.0.0</h3>
+            <p data-pt="Criei o site agora com umas ideias que eu tinha e… é isso, eu acho? Se eu inventar mais alguma coisa, jogo aqui kkk.">Just made this site with a few ideas I had kicking around. That’s about it for now, idk. If I think of anything else, it’ll end up here lol.</p>
+          </article>
+        </section>
+        <footer>
+          <span data-pt="Atualizado em">Last updated</span> · <time datetime="2026-12-03" data-pt="03 dez 2026">03 Dec 2026</time>
+        </footer>
+      </main></div>
+    <dialog id="viewer" aria-labelledby="filename">
+      <div class="bar">
+        <strong id="filename"></strong>
+        <button id="close" data-pt="Fechar ×">Close ×</button></div>
+      <img id="full" alt="">
+      <div class="controls">
+        <button id="prev" data-pt="‹ Anterior">‹ Prev</button>
+        <a id="original" target="_blank" rel="noopener" data-pt="Abrir original">Open original</a>
+        <a id="download" download data-pt="Baixar">Download</a>
+        <button id="next" data-pt="Próxima ›">Next ›</button></div>
+    </dialog>
+    <dialog id="preferences" aria-labelledby="pref-title">
+      <form method="dialog">
+        <h2 id="pref-title" data-pt="Tema do site">Site theme</h2>
+        <div class="themes">
+          <button type="button" data-theme-choice="default" data-pt="Padrão">Default</button>
+          <button type="button" data-theme-choice="nostalgia">Nostalgia 2000</button>
+          <button type="button" data-theme-choice="winter" data-pt="Natal">Christmas</button></div>
+        <div class="actions">
+          <button value="cancel" data-pt="Cancelar">Cancel</button>
+          <button value="apply" data-pt="Aplicar">Apply</button></div>
+      </form>
+    </dialog>
+    <div class="holiday" aria-hidden="true">
+      <span class="sleigh">🦌 🛷</span>
+      <span class="cookies">🍪</span></div>
+  </body>
+</html>

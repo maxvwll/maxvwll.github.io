@@ -1,0 +1,569 @@
+/* Base e paleta */
+:root {
+  color-scheme: dark;
+  --line: #2a2a2a;
+  --dim: #b9b9b9;
+  --paper: #161616;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-inline: clamp(0px,1.2vw,20px);
+  background: #121212;
+  color: #e5e5e5;
+  font: 1.0625rem/1.6 Georgia,"Times New Roman",serif;
+}
+
+
+/* Barra lateral à esquerda, conteúdo alinhado como na V1. */
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 234px minmax(0,810px);
+  gap: clamp(24px,5.5vw,70px);
+}
+
+aside {
+  background: var(--paper);
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+
+.portrait {
+  display: block;
+  margin: 0 auto 28px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+main {
+  min-width: 0;
+  padding-bottom: 32px;
+}
+
+.top {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 0;
+}
+
+.langs {
+  display: flex;
+  gap: 4px;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  color: #ccc;
+  background: #171717;
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+}
+
+.langs button,.filters button,.controls,.bar,footer,.music h2 {
+  font: 13px/1.6 ui-monospace,monospace;
+}
+
+.langs button {
+  padding: 1px 7px;
+}
+
+button[aria-pressed=true] {
+  color: white;
+  border-color: #888;
+  background: #252525;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.note {
+  margin: 36px 0 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+nav {
+  display: grid;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+}
+
+nav a[aria-current] {
+  background: #282828;
+  border-color: white;
+}
+
+a:hover,button:hover {
+  color: white;
+  background: #343434;
+}
+
+.music {
+  display: flow-root;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.music h2 {
+  margin: 0 0 8px;
+  color: var(--dim);
+}
+
+.record {
+  position: relative;
+  float: left;
+  width: 38px;
+  height: 38px;
+  margin: 2px 8px 0 0;
+  background: repeating-radial-gradient(circle,#252525 0 2px,#414141 3px,#252525 4px);
+  text-align: center;
+  line-height: 38px;
+}
+
+.record img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.music small {
+  display: block;
+}
+
+.page-title {
+  font-size: 30px;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 36px;
+}
+
+article {
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+  color: #f2f2f2;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  padding: 2px 0;
+}
+
+small {
+  color: var(--dim);
+  font-size: .85em;
+}
+
+li small {
+  margin-left: 4px;
+}
+
+footer {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  color: var(--dim);
+}
+
+.filters {
+  margin-bottom: 16px;
+}
+
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,165px),1fr));
+  gap: 12px;
+}
+
+.thumb {
+  padding: 4px;
+  background: #1c1c1c;
+  text-align: left;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.thumb span {
+  display: block;
+  padding: 4px 3px;
+}
+
+dialog {
+  background: #171717;
+  color: #eee;
+  border: 1px solid #777;
+  width: min(92vw,850px);
+  padding: 8px;
+  box-shadow: 5px 5px #090909;
+}
+
+dialog::backdrop {
+  background: #000c;
+}
+
+.bar,.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.bar {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 6px;
+}
+
+#full {
+  display: block;
+  width: 100%;
+  height: min(60vh,560px);
+  object-fit: contain;
+  margin: 8px 0;
+}
+
+video {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0;
+}
+
+:focus-visible {
+  outline: 2px solid #d7d4cb;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+@media (max-width:760px) {
+  body {
+    padding: 0;
+  }
+  .layout {
+    display: block;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 10px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .portrait {
+    width: 70px;
+    height: 70px;
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  nav a {
+    padding: 3px 7px;
+  }
+  .music {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  main {
+    padding: 0 18px 24px;
+  }
+}
+
+@media (max-width:500px) {
+  .groups {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+
+/* Layout do diário e painel de música */
+@media (min-width: 761px) {
+  body {
+    padding-inline: clamp(24px,6vw,120px);
+  }
+  .layout {
+    grid-template-columns: clamp(234px,19vw,280px) minmax(0,1fr);
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+  #settings {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  main > section, footer {
+    max-width: 810px;
+  }
+  .top {
+    padding: 14px 0 20px;
+  }
+}
+
+.entry {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.entry h1 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+  margin: 0 0 18px;
+}
+
+.entry p {
+  max-width: 62ch;
+  margin: 0 0 1em;
+}
+
+.entry article {
+  padding-top: 4px;
+}
+
+.music {
+  padding: 14px 0 20px;
+}
+
+.record {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #666;
+  line-height: 42px;
+  text-align: center;
+}
+
+.music.playing h2::before {
+  content: "♫ ";
+  color: inherit;
+}
+
+#settings {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 4px 9px;
+}
+
+#clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap: 16px;
+}
+
+#clips video {
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  margin: 0;
+  background: #070707;
+}
+
+#preferences {
+  width: min(90vw,320px);
+  box-sizing: border-box;
+  padding: 20px;
+  background: var(--paper);
+  color: inherit;
+}
+
+#preferences h2 {
+  margin: 0 0 14px;
+}
+
+.themes {
+  display: grid;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 16px;
+}
+
+#preferences::backdrop {
+  background: rgb(0 0 0 / 20%);
+}
+
+.holiday {
+  display: none;
+}
+
+@media (max-width:760px) {
+  #settings {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+
+
+/* Nostalgia: céu estourado, colinas e superfícies claras. */
+html[data-theme="nostalgia"] {
+  color-scheme: light;
+  --paper: #eff5da;
+  --line: #829e81;
+  --dim: #42573f;
+}
+
+[data-theme="nostalgia"] body {
+  background: #97c6db url("assets/meadow.jpg") center/cover fixed;
+  color: #192d25;
+}
+
+[data-theme="nostalgia"] main {
+  background: rgb(248 251 232 / 86%);
+  padding-inline: clamp(12px,2vw,30px);
+}
+
+[data-theme="nostalgia"] aside {
+  background: rgb(234 244 217 / 94%);
+}
+
+[data-theme="nostalgia"] h3 {
+  color: #264a35;
+}
+
+[data-theme="nostalgia"] button, [data-theme="nostalgia"] dialog {
+  color: #243d35;
+  background: #f0f5dc;
+}
+
+[data-theme="nostalgia"] button[aria-pressed="true"], [data-theme="nostalgia"] nav a[aria-current],
+[data-theme="nostalgia"] a:hover {
+  color: #173626;
+  background: #cadfbd;
+  border-color: #476d4d;
+}
+
+
+/* Natal: textura leve de neve e trenó. As animações respeitam movimento reduzido. */
+html[data-theme="winter"] {
+  --paper: #192921;
+  --dim: #dccdb6;
+  --line: #415248;
+}
+
+[data-theme="winter"] body {
+  background: #101e18;
+  color: #f4e6d0;
+}
+
+[data-theme="winter"] button {
+  background: #312423;
+  color: #f3e5cb;
+}
+
+[data-theme="winter"] nav a[aria-current], [data-theme="winter"] button[aria-pressed="true"] {
+  background: #673533;
+  border-color: #d1af78;
+}
+
+[data-theme="winter"] .holiday {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.holiday::before {
+  content: "";
+  position: absolute;
+  inset: -100px 0 0;
+  background-image: radial-gradient(circle at 12px 15px,#fffa 1px,transparent 2px),radial-gradient(circle at 47px 72px,#fff6 1.5px,transparent 2px);
+  background-size: 95px 100px;
+  animation: snow 9s linear infinite;
+}
+
+.sleigh {
+  position: absolute;
+  bottom: 8%;
+  right: 0;
+  animation: ride 28s linear infinite;
+  font-size: 24px;
+}
+
+.cookies {
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  font-size: 20px;
+}
+
+@keyframes snow {
+  to {
+    transform: translateY(100px);
+  }
+}
+
+@keyframes ride {
+  from {
+    transform: translateX(110%);
+  }
+  to {
+    transform: translateX(-105vw);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .holiday::before,.sleigh {
+    animation: none;
+  }
+}
